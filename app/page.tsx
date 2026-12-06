@@ -192,8 +192,8 @@ export default function Home() {
       <section className="content-section">
         <p>
           Since our founding in late 2024, we have hosted satellite events in Berlin,
-          Bangkok, and San Francisco. We are also planning an event in Bengaluru in
-          the near future.
+          Bangkok, and San Francisco. Our next gathering is <Link href="/events/bengaluru">
+          User &amp; Agents Bengaluru</Link>, on 19 December 2026 at Lossfunk in Indiranagar.
         </p>
 
         <p>
