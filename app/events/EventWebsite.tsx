@@ -41,7 +41,7 @@ export function EventWebsite({ event }: { event: CityEvent }) {
     '@type': 'Event',
     name: event.title,
     description: event.introduction,
-    startDate: event.date,
+    startDate: event.date + 'T' + event.startTime + ':00+05:30',\n    endDate: event.date + 'T' + event.endTime + ':00+05:30',
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {
@@ -57,7 +57,7 @@ export function EventWebsite({ event }: { event: CityEvent }) {
     },
     organizer: { '@type': 'Organization', name: 'User & Agents', url: event.links.community },
     url: event.domain,
-    offers: { '@type': 'Offer', url: event.links.register, availability: 'https://schema.org/InStock' },
+    offers: { '@type': 'Offer', url: event.links.register, price: 0, priceCurrency: 'INR', availability: 'https://schema.org/InStock' },
   };
 
   const sections: Record<EventSection, ReactNode> = {
@@ -238,13 +238,13 @@ export function EventWebsite({ event }: { event: CityEvent }) {
               </ExternalLink>
               {event.links.cfp && <ExternalLink href={event.links.cfp} className="event-secondary-button">Submit a talk <span aria-hidden="true">↗</span></ExternalLink>}
             </div>
-            <p className="event-approval-note">Registration is free to request and subject to host approval on Luma.</p>
+            <p className="event-approval-note">Free to attend. Registration is subject to host approval on Luma.</p>
           </div>
           <div className="event-hero-side">
             <div className="event-date-stamp">
               <span className="event-date-top">USER &amp; AGENTS <span>BLR / 01</span></span>
               <div><span className="event-day">{event.day}</span><span className="event-month">{event.month}<br />{event.year}</span></div>
-              <span className="event-date-bottom">{event.dateLabel}</span>
+              <span className="event-date-bottom">{event.dateLabel} · {event.startTime}–{event.endTime} IST</span>
             </div>
             <div className="event-location-strip">
               <div><span className="event-info-label">Location</span><strong>{event.venue.name}, {event.venue.neighborhood}</strong></div>
