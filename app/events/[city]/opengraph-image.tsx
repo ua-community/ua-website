@@ -26,8 +26,8 @@ export default async function Image({ params }: { params: Promise<{ city: string
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ fontSize: 85, fontWeight: 700, letterSpacing: -6, lineHeight: 1.05 }}>User &amp; Agents</div>
-            <div style={{ fontSize: 115, fontWeight: 700, letterSpacing: -7, lineHeight: 1.05 }}>{event.city}.</div>
-            <div style={{ fontSize: 26, marginTop: 27 }}>{event.dateLabel} / {event.venue.name}</div>
+            <div style={{ display: 'flex', fontSize: 115, fontWeight: 700, letterSpacing: -7, lineHeight: 1.05 }}>{event.city}.</div>
+            <div style={{ display: 'flex', fontSize: 26, marginTop: 27 }}>{event.dateLabel} / {event.venue.name}</div>
           </div>
           <div style={{ display: 'flex', width: 225, height: 225, background: event.accent, justifyContent: 'center', alignItems: 'center', fontSize: 120, fontWeight: 700, letterSpacing: -10 }}>{event.day}</div>
         </div>
