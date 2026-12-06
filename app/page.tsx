@@ -1,7 +1,15 @@
 import Link from 'next/link'
+import { EventWebsite } from './events/EventWebsite'
+import { getCityEvent } from './events/data'
+
+/** The normal build serves the community homepage. A city-specific build
+ * serves that event at the root of its own subdomain. */
+const eventSlug = process.env.NEXT_PUBLIC_EVENT_CITY
+const selectedEvent = eventSlug ? getCityEvent(eventSlug) : undefined
+
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = {
+const communityMetadata: Metadata = {
   title: 'User & Agents',
   icons: {
     icon: [
@@ -31,7 +39,23 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 }
 
+export const metadata: Metadata = selectedEvent ? {
+  metadataBase: new URL(selectedEvent.domain),
+  title: selectedEvent.title,
+  description: selectedEvent.introduction,
+  alternates: { canonical: selectedEvent.domain },
+  openGraph: {
+    title: selectedEvent.title,
+    description: selectedEvent.introduction,
+    url: selectedEvent.domain,
+    siteName: 'User & Agents',
+    images: ['/events/' + selectedEvent.slug + '/opengraph-image'],
+  },
+  twitter: { card: 'summary_large_image', images: ['/events/' + selectedEvent.slug + '/opengraph-image'] },
+} : communityMetadata
+
 export default function Home() {
+  if (selectedEvent) return <EventWebsite event={selectedEvent} />
   return (
     <>
       <header className="site-header">
