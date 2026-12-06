@@ -22,7 +22,7 @@ export type CityEvent = {
   city: string;
   title: string;
   date: string;
-  dateLabel: string;
+  dateLabel: string;\n  startTime: string;\n  endTime: string;
   day: string;
   month: string;
   year: string;
@@ -59,7 +59,7 @@ export const cityEvents: Record<string, CityEvent> = {
     city: 'Bengaluru',
     title: 'User & Agents Bengaluru',
     date: '2026-12-19',
-    dateLabel: 'Saturday, 19 December 2026',
+    dateLabel: 'Saturday, 19 December 2026',\n    startTime: '09:30',\n    endTime: '18:00',
     day: '19',
     month: 'DEC',
     year: '2026',
