@@ -41,7 +41,8 @@ export function EventWebsite({ event }: { event: CityEvent }) {
     '@type': 'Event',
     name: event.title,
     description: event.introduction,
-    startDate: event.date + 'T' + event.startTime + ':00+05:30',\n    endDate: event.date + 'T' + event.endTime + ':00+05:30',
+    startDate: event.date + 'T' + event.startTime + ':00+05:30',
+    endDate: event.date + 'T' + event.endTime + ':00+05:30',
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {
