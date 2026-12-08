@@ -4,6 +4,7 @@ import './globals.css'
 import ThemeProvider from './components/ThemeProvider'
 import ThemeSwitcher from './components/ThemeSwitcher'
 import ScrollToTop from './components/ScrollToTop'
+import AnnouncementBanner from './components/AnnouncementBanner'
 
 export const viewport: Viewport = {
   themeColor: '#faf9f7',
@@ -95,6 +96,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <ScrollToTop />
+          <AnnouncementBanner />
 
           <main className="page-container">
             {children}
