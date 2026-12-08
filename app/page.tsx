@@ -69,7 +69,20 @@ export default function Home() {
           <time dateTime="2026-12-19">19 December</time>
         </span>
         <span className="announcement-cta">
-          Register <span aria-hidden="true">↗</span>
+          Register
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 9 9 3M3 3h6v6" />
+          </svg>
         </span>
       </a>
 
