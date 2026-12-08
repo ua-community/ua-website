@@ -58,6 +58,21 @@ export default function Home() {
   if (selectedEvent) return <EventWebsite event={selectedEvent} />
   return (
     <>
+      <a
+        className="announcement-banner"
+        href="https://luma.com/7ezgb1yq"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span className="announcement-details">
+          <span>User &amp; Agents Bengaluru</span>
+          <time dateTime="2026-12-19">19 December</time>
+        </span>
+        <span className="announcement-cta">
+          Register <span aria-hidden="true">↗</span>
+        </span>
+      </a>
+
       <header className="site-header">
         <div className="site-header-left">
           <Link href="/" className="logo">

@@ -137,6 +137,60 @@ a:visited {
 }
 
 /* ========================================
+   Event announcement
+   ======================================== */
+.announcement-banner,
+.announcement-banner:visited {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-card-bg);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.announcement-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.75rem;
+  min-width: 0;
+}
+
+.announcement-details time {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.announcement-cta {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.announcement-banner:hover {
+  border-color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.announcement-banner:hover .announcement-cta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.announcement-banner:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ========================================
    Header / Logo
    ======================================== */
 .site-header {
